@@ -1,0 +1,11 @@
+# python
+.venv/
+__pycache__/
+*.pyc
+# tools
+.DS_Store
+.idea/
+.vscode/
+# generated
+server/*_pb2*.py
+EOF

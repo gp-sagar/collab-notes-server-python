@@ -1,0 +1,25 @@
+syntax = "proto3";
+package collab.v1;
+
+service PingService {
+  // Unary RPC: client says "hello", server replies once.
+    rpc Ping (PingRequest) returns (PingReply);
+
+  // Server-streaming RPC: server sends N ticks to the client.
+    rpc Ticker (TickerRequest) returns (stream PingReply);
+}
+
+message PingRequest {
+    string msg = 1;
+}
+
+message PingReply {
+    string msg = 1;
+    int64 timestamp_ms = 2;
+}
+
+message TickerRequest {
+  string tag = 1;        // e.g., "node"
+  int32 count = 2;       // how many ticks (default 3 if 0)
+  int32 interval_ms = 3; // gap between ticks (default 500ms if 0)
+}
